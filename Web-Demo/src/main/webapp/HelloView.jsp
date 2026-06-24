@@ -1,0 +1,58 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<div align="center">
+		<h1>Hello View</h1>
+
+		<%
+		String smsg = (String) request.getAttribute("successMsg");
+		String emsg = (String) request.getAttribute("errorMsg");
+		%>
+		<h3 style="color: green;"><%=smsg != null ? smsg : ""%></h3>
+		<form action="HelloServlet" method="post">
+
+			<table>
+				<tr>
+					<th>First Name</th>
+					<td><input type="text" name="firstName" value=""
+						placeholder="enter first name"></td>
+				</tr>
+				<tr>
+					<th>Last Name</th>
+					<td><input type="text" name="lastName" value=""
+						placeholder="enter last name"></td>
+				</tr>
+				<tr>
+					<th>Login</th>
+					<td><input type="email" name="loginId" value=""
+						placeholder="enter your email"></td>
+				</tr>
+				<tr>
+					<th>Password</th>
+					<td><input type="password" name="password" value=""
+						placeholder="enter your password"></td>
+				</tr>
+				<tr>
+					<th>DOB</th>
+					<td><input type="date" name="dob" value=""
+						style="width: 165px;"></td>
+				</tr>
+				<tr>
+					<th></th>
+					<td><input type="submit" name="operation" value="save"></td>
+				</tr>
+			</table>
+
+		</form>
+
+	</div>
+
+</body>
+</html>
